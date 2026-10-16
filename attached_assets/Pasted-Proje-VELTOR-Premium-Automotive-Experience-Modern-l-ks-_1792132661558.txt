@@ -1,0 +1,164 @@
+Proje: VELTOR — Premium Automotive Experience
+
+Modern, lüks, estetik ve etkileyici animasyonlara sahip, profesyonel bir otomobil web sitesi geliştir. Projeyi yalnızca statik bir tasarım olarak değil, kullanıcı etkileşimlerinin çalıştığı, responsive ve gerçek bir web uygulaması olarak oluştur.
+
+1. Tasarım Kimliği
+
+Web sitesinin adı VELTOR olsun. Premium ve sportif otomobil dünyasını yansıtan özgün bir marka kimliği oluştur.
+
+* Tasarım referansı: Porsche, BMW, Mercedes-Benz ve Audi web sitelerinin premium görsel kalitesi.
+* Renk paleti: Mat siyah, koyu antrasit, beyaz ve kontrollü elektrik mavisi vurgular.
+* Tipografi: Modern, güçlü, okunabilir ve lüks marka algısı oluşturan yazı tipleri.
+* Tasarım yaklaşımı: Minimalist, sinematik, ferah, yüksek kaliteli ve detaylara önem veren.
+* Gereksiz kartlar, aşırı yuvarlatılmış köşeler, rastgele gradientler ve kalabalık arayüzlerden kaçın.
+* Büyük otomobil fotoğrafları, asimetrik düzenler, güçlü başlıklar ve geniş boşluklar kullan.
+
+2. Ana Sayfa ve Hero Bölümü
+
+İlk ekran son derece etkileyici olsun.
+
+* Ekranın büyük bölümünü kaplayan, yüksek kaliteli bir spor otomobil görseli kullan.
+* Görsel üzerinde büyük ve modern bir başlık yer alsın: “DRIVE BEYOND LIMITS.”
+* Alt başlık: “Performansın, tasarımın ve teknolojinin buluştuğu nokta.”
+* “Modelleri Keşfet” ve “Deneyimi Yaşa” butonları ekle.
+* Sayfa ilk açıldığında başlık, açıklama, butonlar ve otomobil görseli yumuşak animasyonlarla sırayla belirsin.
+* Otomobil görselinde hafif parallax, yumuşak zoom ve scroll ile kontrollü hareket efektleri kullan.
+* Sağ alt bölümde küçük bir kaydırma göstergesi yer alsın.
+
+3. Modern Geçişler ve Animasyonlar
+
+Animasyon kalitesi projenin en önemli özelliklerinden biri olsun.
+
+* Sayfalar arası geçişlerde yumuşak fade ve slide animasyonları.
+* Scroll sırasında bölümlerin kademeli görünmesi.
+* Otomobil görsellerinde hover sırasında hafif zoom ve perspektif hareketi.
+* Navigasyon menüsünün akıcı şekilde açılıp kapanması.
+* Butonlarda zarif hover efektleri ve mikro etkileşimler.
+* Model kartlarında görsel geçişleri ve kontrollü derinlik efektleri.
+* Bölümler arasında sinematik geçişler ve gerektiğinde sabitlenmiş (sticky) görsel alanlar.
+* Animasyonları performanslı tut; gereksiz sürekli animasyonlardan kaçın.
+* Mobilde animasyonları sadeleştir ve prefers-reduced-motion ayarını destekle.
+
+Animasyonlarda Framer Motion (Motion) veya projeye uygun güncel bir animasyon kütüphanesi kullan. Aynı anda çok fazla efekt çalıştırma.
+
+4. Navigasyon
+
+Şık ve minimal bir üst menü oluştur.
+
+* Sol tarafta VELTOR logosu.
+* Orta bölümde “Modeller”, “Keşfet”, “Teknoloji” ve “Hakkımızda” bağlantıları.
+* Sağ tarafta “Test Sürüşü” butonu.
+* Başlangıçta şeffaf olan menü, scroll sonrasında koyu ve hafif bulanık bir arka plana dönüşsün.
+* Mobil cihazlarda animasyonlu hamburger menüsü kullan.
+* Menü bağlantıları ilgili bölümlere doğru şekilde yönlendirsin.
+
+5. Otomobil Modelleri
+
+En az 4 örnek otomobil modeli oluştur:
+
+* VELTOR GT — Sportif coupe.
+* VELTOR RS — Yüksek performans.
+* VELTOR E — Elektrikli premium sedan.
+* VELTOR X — Lüks SUV.
+
+Her modelde şunlar yer alsın:
+
+* Yüksek kaliteli otomobil görseli.
+* Model adı ve kısa açıklama.
+* Motor veya güç bilgisi.
+* 0–100 km/s hızlanma değeri.
+* Maksimum menzil veya maksimum hız gibi uygun teknik özellikler.
+* “Modeli İncele” butonu.
+
+Bu verilerin demo olduğu açık olsun. Gerçek bir otomobil markasının teknik özelliklerini doğrulanmış gibi sunma.
+
+Modelleri modern bir grid veya yatay kaydırmalı galeriyle sergile. Kullanıcı kart seçtiğinde ilgili modelin detay alanına geçebilsin.
+
+6. Teknik Özellikler Bölümü
+
+Koyu arka plan üzerinde büyük sayılar ve minimalist metinler kullan.
+
+Örnek içerikler:
+
+* Yüksek performans.
+* Gelişmiş sürüş teknolojileri.
+* Aerodinamik tasarım.
+* Elektrikli mobilite.
+
+Değerleri scroll ile görünür hale getir. Sayısal sayaç animasyonları yalnızca gerektiğinde çalışsın.
+
+7. Tam Ekran Görsel Deneyimi
+
+Bir otomobilin yüksek kaliteli fotoğrafıyla tam genişlikte bir bölüm oluştur.
+
+Başlık: “Her Çizgide Bir Karakter.”
+
+Scroll sırasında görselin yumuşakça büyümesi, metnin ortaya çıkması ve bölümün sinematik bir his vermesi sağlansın. Mobil performansını koru.
+
+8. Test Sürüşü Formu
+
+Gerçekten çalışan bir kullanıcı arayüzü oluştur.
+
+Form alanları:
+
+* Ad soyad.
+* E-posta.
+* Telefon.
+* İlgilenilen model.
+* Tercih edilen tarih.
+* İsteğe bağlı mesaj.
+
+Form doğrulaması, anlaşılır hata mesajları ve başarılı gönderim durumu ekle. Backend yapılandırılmadıysa verilerin gerçekten gönderildiğini iddia etme; demo gönderim durumunu açıkça belirt.
+
+9. Footer
+
+Minimal ve premium bir footer oluştur.
+
+* VELTOR logosu.
+* Hızlı bağlantılar.
+* Sosyal medya bağlantıları.
+* İletişim alanı.
+* Gizlilik ve kullanım koşulları bağlantıları.
+* Telif hakkı bilgisi.
+
+10. Teknik Gereksinimler
+
+* React ve TypeScript kullan.
+* Replit ortamının desteklediği güncel ve uyumlu bir web altyapısı seç; tercihen Vite tabanlı React.
+* Tailwind CSS veya tutarlı bir modern CSS mimarisi kullan.
+* Animasyonlar için Motion kullan.
+* Bileşen tabanlı, okunabilir ve yeniden kullanılabilir kod yaz.
+* Mobil öncelikli responsive tasarım uygula.
+* Görselleri optimize et; lazy loading ve uygun boyutlandırma kullan.
+* Semantik HTML, erişilebilir butonlar ve klavye navigasyonu uygula.
+* SEO için başlık, açıklama ve uygun metadata ekle.
+* Gereksiz paketlerden kaçın.
+* Konsol hatalarını, TypeScript hatalarını ve bozuk bağlantıları gider.
+
+11. Mobil Deneyim
+
+Site özellikle telefonda kusursuz görünmeli.
+
+* Yatay taşma olmasın.
+* Menü ve formlar rahat kullanılabilsin.
+* Metinler mobilde doğru ölçeklensin.
+* Görseller ekran boyutuna uygun yüklensin.
+* Animasyonlar mobil cihazlarda akıcı çalışsın.
+* Butonlar dokunmatik kullanım için yeterince büyük olsun.
+* Masaüstü tasarımını küçültmekle yetinme; mobil için ayrı yerleşim kararları ver.
+
+12. Kalite Kontrol
+
+Geliştirmeyi tamamladığında:
+
+1. Bütün bölümlerin doğru çalıştığını kontrol et.
+2. Menü ve butonların işlevlerini doğrula.
+3. Mobil, tablet ve masaüstü görünümünü test et.
+4. Animasyonların birbirleriyle çakışmadığından emin ol.
+5. Görsel yükleme sorunlarını ve taşmaları düzelt.
+6. Eksik bağlantıları, örnek metinleri ve bozuk bileşenleri temizle.
+7. Sonuç profesyonel bir otomotiv markasının yayına hazır web sitesi kalitesinde olsun.
+
+Öncelik sırası: görsel kalite → akıcı animasyonlar → mobil uyumluluk → işlevsellik → performans ve kod kalitesi.
+
+Önce çalışan temel yapıyı oluştur, ardından bölümleri entegre et. Yalnızca plan veya örnek kod üretme; dosyaları gerçekten oluştur ve projeyi çalışır durumda bırak.

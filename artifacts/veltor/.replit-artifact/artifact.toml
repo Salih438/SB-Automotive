@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "VELTOR"
+description = "A premium automotive brand experience showcasing four concept models, performance technology, and an interactive test-drive request form."
+version = "1.0.0"
+id = "artifacts/veltor"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18333
+
+[services.development]
+run = "pnpm --filter @workspace/veltor run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/veltor", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/veltor/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18333"
+BASE_PATH = "/"
