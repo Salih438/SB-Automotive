@@ -1,0 +1,142 @@
+Mevcut VELTOR otomobil web sitesi projesini profesyonel bir otomotiv markasının web sitesi seviyesine yükseltmeni istiyorum.
+
+ÖNEMLİ KURALLAR:
+
+* Mevcut projeyi baştan oluşturma ve dosyaları silme.
+* Önce mevcut kodu, sayfaları, bileşenleri ve çalışan fonksiyonları incele.
+* Çalışan özellikleri koru; eksik ve hatalı olanları iyileştir.
+* Sadece görsel maket oluşturma. Butonlar, filtreler, formlar ve etkileşimler gerçekten çalışsın.
+* Çalışmayı aşamalara böl ve her aşamadan sonra kontroller yap.
+
+AŞAMA 1 — PROFESYONEL TASARIM DENETİMİ
+
+Önce mevcut sitenin tasarımını incele. Görsel olarak amatör, yapay veya şablon hissi veren alanları belirle.
+
+Hedef tasarım:
+
+* Porsche, BMW, Mercedes-Benz ve Range Rover gibi premium otomotiv sitelerinin görsel kalitesi.
+* Gerçekçi otomobil fotoğrafları, sinematik kompozisyonlar ve güçlü tipografi.
+* Siyah, antrasit, beyaz ve ölçülü metalik gri tonları.
+* Geniş görsel alanları, dengeli boşluklar ve tutarlı tasarım sistemi.
+* Tutarlı kenar boşlukları, yazı boyutları, butonlar ve kartlar.
+* Gereksiz gradient, aşırı yuvarlatılmış kartlar, fazla gölge ve rastgele efektlerden kaçın.
+* Marka kimliğini özgün tut; diğer markaların logolarını veya tasarımlarını doğrudan kopyalama.
+
+Otomobil görselleri gerçekçi ve yüksek kaliteli olmalı. Görsel URL’lerini kontrol et; kırık görsel, alakasız fotoğraf veya boş görsel alanı bırakma. Görseller yüklenemediğinde uygun fallback kullan.
+
+AŞAMA 2 — GELİŞMİŞ ANİMASYONLAR
+
+Animasyonlar gösterişli olmaktan çok akıcı, doğal ve profesyonel hissettirmeli.
+
+Şunları uygula:
+
+* İlk açılışta logo, navigasyon, başlık ve otomobil görselinin kontrollü şekilde görünmesi.
+* Başlık ve metinlerde zarif stagger animasyonları.
+* Scroll sırasında bölümlerin doğal biçimde görünmesi.
+* Otomobil görsellerinde hafif parallax ve kontrollü zoom.
+* Sayfa geçişlerinde fade ve slide efektleri.
+* Model kartlarında hover sırasında hafif ölçek ve görsel hareketi.
+* Navigasyon menüsünde akıcı açılış ve kapanış.
+* Model detaylarında yumuşak görsel ve içerik geçişleri.
+* Butonlarda küçük ama kaliteli mikro etkileşimler.
+
+Projede zaten kullanılan animasyon kütüphanesini incele. Gerekliyse Motion kullan; mevcut teknolojiyle uyumlu olmayan gereksiz bağımlılıklar ekleme.
+
+Animasyonlar iPhone gibi mobil cihazlarda akıcı çalışmalı. Kaydırmayı yavaşlatan ağır efektlerden kaçın ve prefers-reduced-motion ayarını destekle.
+
+AŞAMA 3 — OTOMOBİL MODEL KATALOĞU
+
+Model katalog bölümünü gerçek bir otomobil keşif deneyimine dönüştür.
+
+* En az 8 örnek otomobil konfigürasyonu oluştur.
+* Coupe, sedan, SUV ve elektrikli araç kategorileri ekle.
+* Kategori filtreleri çalışsın.
+* Fiyata göre artan ve azalan sıralama ekle.
+* Model adına göre arama ekle.
+* Her araç için model adı, görsel, açıklama, fiyat ve teknik özellikler göster.
+* Araç kartına tıklanınca ilgili modelin detay sayfası veya detay paneli açılsın.
+* Kartlarda yalnızca gerçekten mevcut olan özelliklere bağlantı ver.
+* Filtreler birlikte kullanılabilsin ve sonuç bulunamadığında boş durum gösterilsin.
+
+Araçların fiyatlarını ve teknik değerlerini demo veri olarak açıkça belirt. Bunları gerçek piyasa verisi gibi sunma.
+
+AŞAMA 4 — ARAÇ DETAY SAYFASI
+
+Her araç için detaylı bir inceleme ekranı oluştur.
+
+* Büyük ana görsel ve ek görsel galerisi.
+* Model adı ve açıklama.
+* Fiyat bilgisi.
+* Motor veya güç bilgisi.
+* 0–100 km/s hızlanma.
+* Maksimum hız veya elektrikli modeller için menzil.
+* Yakıt türü veya güç aktarma sistemi.
+* Öne çıkan donanımlar.
+* Test sürüşü talep et butonu.
+* Kataloğa geri dön bağlantısı.
+
+Seçilen model değiştiğinde detaylar da doğru şekilde değişsin. Bilgileri her yerde ayrı ayrı sabit metin olarak yazmak yerine merkezi bir veri kaynağından yönet.
+
+AŞAMA 5 — ARAÇ KARŞILAŞTIRMA
+
+Kullanıcıların iki veya üç aracı karşılaştırabilmesini sağla.
+
+* Karşılaştırmaya ekle ve kaldır butonları.
+* Seçilen araç sayısı göstergesi.
+* Fiyat, güç, hızlanma, menzil ve araç sınıfı karşılaştırması.
+* Mobilde yatay kaydırılabilir karşılaştırma alanı.
+* Seçim yokken anlaşılır yönlendirme.
+* Aynı aracın birden fazla kez eklenmesini engelle.
+
+AŞAMA 6 — FAVORİLER VE KULLANICI DENEYİMİ
+
+* Kullanıcı araçları favorilerine ekleyip çıkarabilsin.
+* Favori durumu kartlarda görünür olsun.
+* Uygun olduğunda favorileri localStorage ile sakla.
+* Sayfa yenilendiğinde favoriler korunsun.
+* Kullanıcıya işlemler için anlaşılır başarı ve hata bildirimleri göster.
+* Mobil menü, arama alanı, filtreler ve bütün butonlar düzgün çalışsın.
+
+Kimlik doğrulama sistemi yoksa kullanıcı hesabı varmış gibi davranma. Favorileri yalnızca bu tarayıcıda sakladığını belirt.
+
+AŞAMA 7 — TEST SÜRÜŞÜ VE İLETİŞİM
+
+Test sürüşü formunu geliştir.
+
+Alanlar:
+
+* Ad soyad.
+* E-posta.
+* Telefon.
+* Araç modeli.
+* Tercih edilen tarih.
+* Tercih edilen saat.
+* İsteğe bağlı mesaj.
+
+Form doğrulaması, tarih kısıtları, erişilebilir hata mesajları ve gönderim durumu ekle.
+
+Backend mevcut değilse gerçek bir randevu oluşturulmuş gibi gösterme. İlk aşamada demo gönderimi açıkça belirt; gerçek kayıt gerekiyorsa bunu ayrıca yapılandır.
+
+AŞAMA 8 — RESPONSIVE VE PERFORMANS
+
+Özellikle mobil görünümü iyileştir.
+
+* 320 px genişlikte bile yatay taşma olmasın.
+* Menü ve formlar dokunmatik kullanıma uygun olsun.
+* Görseller doğru oranlarda görüntülensin.
+* Gereksiz yeniden render işlemlerini azalt.
+* Görselleri lazy loading ile yükle; ilk ekrandaki ana görseli gereksiz yere geciktirme.
+* Animasyonlarda mümkün olduğunca transform ve opacity kullan.
+* Semantik HTML ve klavye erişilebilirliği sağla.
+* SEO metadata ve anlamlı sayfa başlıklarını koru.
+
+AŞAMA 9 — SON KONTROL
+
+* TypeScript ve derleme hatalarını gider.
+* Mevcut testleri çalıştır.
+* Katalog filtrelerini, sıralamayı, aramayı, favorileri ve araç karşılaştırmayı test et.
+* Form doğrulamasını ve navigasyon bağlantılarını kontrol et.
+* Kırık görselleri ve konsol hatalarını incele.
+* Masaüstü ve mobil görünümü kontrol et.
+
+ÖNCE AŞAMA 1’İ GERÇEKLEŞTİR VE MEVCUT PROJEDEKİ EKSİKLERİ BELİRLE. Ardından AŞAMA 2 VE SONRASINI küçük, test edilebilir gruplar hâlinde uygula. Her aşama sonunda yapılan değişiklikleri, test sonuçlarını ve kalan sorunları bildir. Sadece yapılacakları anlatma; kodda gerçekten uygula.

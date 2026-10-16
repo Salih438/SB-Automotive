@@ -1,45 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Menu, X,
-  Zap, Gauge, ShieldCheck, Wind, BatteryCharging, MoveUpRight,
+  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BatteryCharging, Check,
+  ChevronDown, Gauge, Menu, MoveUpRight, ShieldCheck, Wind, X, Zap,
 } from 'lucide-react';
-
-type Model = {
-  id: string;
-  name: string;
-  type: string;
-  description: string;
-  image: string;
-  power: string;
-  acceleration: string;
-  range: string;
-  rangeLabel: string;
-  number: string;
-};
-
-const models: Model[] = [
-  {
-    id: 'gt', name: 'VELTOR GT', type: 'Sport coupe',
-    description: 'Her virajda yeniden tanımlanan, saf sürüş hissi.',
-    image: '/images/model-gt.jpg', power: '480 hp', acceleration: '3,8 sn', range: '305 km/sa', rangeLabel: 'Maks. hız', number: '01',
-  },
-  {
-    id: 'rs', name: 'VELTOR RS', type: 'High performance',
-    description: 'Performansın sınırlarını pistten yola taşıyan güç.',
-    image: '/images/model-rs.jpg', power: '620 hp', acceleration: '3,1 sn', range: '332 km/sa', rangeLabel: 'Maks. hız', number: '02',
-  },
-  {
-    id: 'e', name: 'VELTOR E', type: 'Premium electric sedan',
-    description: 'Sessiz bir güç. Uzun menzilli, ileriye dönük bir karakter.',
-    image: '/images/model-e.jpg', power: '460 hp', acceleration: '4,2 sn', range: '610 km', rangeLabel: 'Tahmini menzil', number: '03',
-  },
-  {
-    id: 'x', name: 'VELTOR X', type: 'Luxury SUV',
-    description: 'Geniş bir perspektif, her zeminde kendinden emin.',
-    image: '/images/model-x.jpg', power: '540 hp', acceleration: '4,0 sn', range: '280 km/sa', rangeLabel: 'Maks. hız', number: '04',
-  },
-];
+import { VehicleCatalog } from '@/components/VehicleCatalog';
+import { VehicleImage } from '@/components/VehicleImage';
+import { formatDemoPrice, vehicles, type Vehicle } from '@/data/vehicles';
 
 type FormValues = {
   name: string;
@@ -47,13 +14,40 @@ type FormValues = {
   phone: string;
   model: string;
   date: string;
+  time: string;
   message: string;
 };
 
-const initialForm: FormValues = { name: '', email: '', phone: '', model: '', date: '', message: '' };
+const favoriteStorageKey = 'veltor:favorites:v1';
+const initialForm: FormValues = { name: '', email: '', phone: '', model: '', date: '', time: '', message: '' };
+
+function readFavoriteIds() {
+  try {
+    const saved = window.localStorage.getItem(favoriteStorageKey);
+    const parsed: unknown = saved ? JSON.parse(saved) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((id): id is string =>
+      typeof id === 'string' && vehicles.some((vehicle) => vehicle.id === id),
+    );
+  } catch {
+    return [];
+  }
+}
+
+function getLocalDate() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${now.getFullYear()}-${month}-${day}`;
+}
 
 function App() {
-  const [activeModel, setActiveModel] = useState(models[0]);
+  const [activeVehicle, setActiveVehicle] = useState<Vehicle>(vehicles[0]);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(readFavoriteIds);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [storageAvailable, setStorageAvailable] = useState(true);
+  const [catalogMessage, setCatalogMessage] = useState('');
   const [form, setForm] = useState<FormValues>(initialForm);
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -70,6 +64,16 @@ function App() {
   const heroY = useTransform(heroProgress, [0, 1], ['0%', '8%']);
   const storyScale = useTransform(storyProgress, [0, 1], [1.04, 1.13]);
   const storyY = useTransform(storyProgress, [0, 1], ['-2%', '4%']);
+  const today = getLocalDate();
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(favoriteStorageKey, JSON.stringify(favoriteIds));
+      setStorageAvailable(true);
+    } catch {
+      setStorageAvailable(false);
+    }
+  }, [favoriteIds]);
 
   useEffect(() => {
     const onScroll = () => setHasScrolled(window.scrollY > 24);
@@ -85,8 +89,9 @@ function App() {
     };
   }, []);
 
-  const selectModel = (model: Model) => {
-    setActiveModel(model);
+  const selectVehicle = (vehicle: Vehicle) => {
+    setActiveVehicle(vehicle);
+    setGalleryIndex(0);
     document.getElementById('model-detail')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
@@ -96,14 +101,43 @@ function App() {
     if (submitted) setSubmitted(false);
   };
 
+  const toggleFavorite = (vehicle: Vehicle) => {
+    const isFavorite = favoriteIds.includes(vehicle.id);
+    setFavoriteIds((current) =>
+      isFavorite ? current.filter((id) => id !== vehicle.id) : [...current, vehicle.id],
+    );
+    setCatalogMessage(
+      isFavorite
+        ? `${vehicle.name} favorilerden çıkarıldı.`
+        : `${vehicle.name} favorilere eklendi; favoriler bu tarayıcıda saklanır.`,
+    );
+  };
+
+  const toggleCompare = (vehicle: Vehicle) => {
+    const isCompared = compareIds.includes(vehicle.id);
+    if (!isCompared && compareIds.length >= 3) {
+      setCatalogMessage('Karşılaştırmaya en fazla üç model ekleyebilirsiniz.');
+      return;
+    }
+    setCompareIds((current) =>
+      isCompared ? current.filter((id) => id !== vehicle.id) : [...current, vehicle.id],
+    );
+    setCatalogMessage(
+      isCompared
+        ? `${vehicle.name} karşılaştırmadan çıkarıldı.`
+        : `${vehicle.name} karşılaştırmaya eklendi.`,
+    );
+  };
+
   const validate = () => {
     const next: Partial<Record<keyof FormValues, string>> = {};
-    if (form.name.trim().length < 2) next.name = 'Lütfen adınızı ve soyadınızı girin.';
+    if (form.name.trim().split(/\s+/).length < 2) next.name = 'Lütfen adınızı ve soyadınızı girin.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = 'Geçerli bir e-posta adresi girin.';
     if (form.phone.replace(/\D/g, '').length < 10) next.phone = 'Geçerli bir telefon numarası girin.';
-    if (!form.model) next.model = 'Lütfen bir model seçin.';
+    if (!vehicles.some((vehicle) => vehicle.id === form.model)) next.model = 'Lütfen bir model seçin.';
     if (!form.date) next.date = 'Tercih ettiğiniz tarihi seçin.';
-    else if (form.date < new Date().toISOString().slice(0, 10)) next.date = 'Geçmiş bir tarih seçilemez.';
+    else if (form.date < today) next.date = 'Geçmiş bir tarih seçilemez.';
+    if (!form.time) next.time = 'Tercih ettiğiniz saati seçin.';
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -120,6 +154,7 @@ function App() {
     { href: '#teknoloji', label: 'Teknoloji' },
     { href: '#hakkimizda', label: 'Hakkımızda' },
   ];
+  const activeGalleryImage = activeVehicle.gallery[galleryIndex] ?? activeVehicle.image;
 
   return (
     <div className="noise-layer overflow-hidden bg-[#111315] text-[#f2f4f6]">
@@ -151,7 +186,9 @@ function App() {
 
       <main id="main-content">
         <section id="top" ref={heroRef} className="relative flex min-h-[690px] h-[min(900px,100svh)] items-end overflow-hidden pt-[76px] md:min-h-[760px]" aria-labelledby="hero-title">
-          <motion.img src="/images/hero-gt.jpg" alt="Gece kıyı yolunda VELTOR GT konsept otomobili, ön üç çeyrek açıdan" style={!reduceMotion && !isMobile ? { scale: heroScale, y: heroY } : undefined} className="hero-image absolute inset-0 h-full w-full object-cover object-[62%_center]" fetchPriority="high" data-testid="img-hero-vehicle" />
+          <motion.div className="absolute inset-0" style={!reduceMotion && !isMobile ? { scale: heroScale, y: heroY } : undefined}>
+            <VehicleImage src="/images/hero-gt.jpg" alt="Gece kıyı yolunda VELTOR GT konsept otomobili, ön üç çeyrek açıdan" loading="eager" decoding="async" fetchPriority="high" className="hero-image absolute inset-0 h-full w-full object-cover object-[62%_center]" data-testid="img-hero-vehicle" />
+          </motion.div>
           <div className="absolute inset-0 bg-gradient-to-r from-[#101214]/95 via-[#101214]/50 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#111315] via-transparent to-[#111315]/25" />
           <div className="section-shell relative z-10 grid w-full grid-cols-12 items-end pb-16 pt-32 md:pb-[92px]">
@@ -183,61 +220,69 @@ function App() {
           </div>
         </section>
 
-        <section id="modeller" className="section-shell scroll-mt-20 pb-24 pt-20 md:pb-32 md:pt-28" aria-labelledby="models-title">
-          <div className="mb-10 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
-            <div>
-              <div className="section-kicker eyebrow mb-5">VELTOR KOLEKSİYONU</div>
-              <h2 id="models-title" className="font-display text-4xl font-medium tracking-[-.05em] md:text-[3.5rem]">Her yolun bir <span className="text-white/45">karakteri var.</span></h2>
-            </div>
-            <p className="max-w-[350px] text-sm leading-6 text-white/55">Dört farklı bakış. Tek bir ortak nokta: ileriye gitme arzusu.</p>
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {models.map((model, index) => <motion.article key={model.id} initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .18 }} transition={{ duration: .5, delay: index * .075 }} className={`model-card group relative overflow-hidden border bg-[#181a1d] transition-colors ${activeModel.id === model.id ? 'border-[#1684fa]/70' : 'border-white/[.09] hover:border-white/30'}`} data-testid={`card-model-${model.id}`}>
-              <button type="button" onClick={() => selectModel(model)} aria-label={`${model.name} modelini incele`} className="absolute inset-0 z-10" data-testid={`button-select-model-${model.id}`} />
-              <div className="relative aspect-[1.26/1] overflow-hidden">
-                <img src={model.image} alt={`${model.name} ${model.type} konsept otomobil`} loading="lazy" className="model-image h-full w-full object-cover" data-testid={`img-model-${model.id}`} />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141618]/90 via-transparent to-black/10" />
-                <span className="absolute left-5 top-5 font-display text-[.66rem] tracking-[.18em] text-white/60">{model.number} / 04</span>
-                <span className="absolute bottom-5 left-5 text-[.62rem] font-semibold tracking-[.17em] text-[#a8cfff]">{model.type.toUpperCase()}</span>
-              </div>
-              <div className="px-5 pb-5 pt-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div><h3 className="font-display text-[1.43rem] font-semibold tracking-[-.04em]">{model.name}</h3><p className="mt-2 min-h-[42px] text-xs leading-5 text-white/50">{model.description}</p></div>
-                  <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center border border-white/15 text-white/70 transition-all group-hover:border-[#1684fa] group-hover:bg-[#1684fa] group-hover:text-white"><ArrowUpRight size={15} /></span>
-                </div>
-              </div>
-            </motion.article>)}
-          </div>
-          <p className="mt-6 text-[.68rem] leading-5 text-white/40" data-testid="text-demo-disclaimer">* Tüm teknik özellikler yalnızca konsept deneyimi için hazırlanmış örnek demo verileridir; gerçek dünya performansını veya ürün özelliklerini temsil etmez, doğrulanmış iddialar değildir.</p>
-        </section>
+        <VehicleCatalog
+          vehicles={vehicles}
+          activeVehicleId={activeVehicle.id}
+          favoriteIds={favoriteIds}
+          compareIds={compareIds}
+          storageAvailable={storageAvailable}
+          catalogMessage={catalogMessage}
+          onSelectVehicle={selectVehicle}
+          onToggleFavorite={toggleFavorite}
+          onToggleCompare={toggleCompare}
+        />
 
         <section id="model-detail" className="scroll-mt-20 border-y border-white/[.08] bg-[#17191c]" aria-labelledby="detail-title">
           <div className="section-shell grid min-h-[520px] grid-cols-1 md:grid-cols-12">
-            <div className="relative order-2 min-h-[290px] overflow-hidden md:order-1 md:col-span-7 md:min-h-[560px]">
-              <motion.img key={activeModel.id} initial={reduceMotion ? false : { opacity: .4, scale: 1.025 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .55 }} src={activeModel.image} alt={`${activeModel.name} konsept aracının detaylı görünümü`} className="absolute inset-0 h-full w-full object-cover" data-testid="img-active-model" />
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#17191c]/45" />
-              <span className="absolute bottom-6 left-6 font-display text-xs tracking-[.2em] text-white/70">{activeModel.number} — VELTOR CONCEPT SERIES</span>
-            </div>
-            <div className="order-1 flex flex-col justify-center py-14 md:order-2 md:col-span-5 md:pl-12 md:py-20">
-              <div className="section-kicker eyebrow mb-6">MODELİ İNCELE</div>
-              <h2 id="detail-title" className="font-display text-5xl font-semibold tracking-[-.06em] md:text-[4.5rem]" data-testid="text-active-model-name">{activeModel.name}</h2>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-[.15em] text-[#72b2ff]">{activeModel.type}</p>
-              <p className="mt-6 max-w-[400px] text-sm leading-7 text-white/60" data-testid="text-active-model-description">{activeModel.description} Her detayı, sürüşle kurduğunuz bağı güçlendirmek için tasarlandı.</p>
-              <div className="my-8 blue-rule" />
-              <div className="grid grid-cols-3 gap-4">
-                <div><span className="eyebrow !text-[.55rem]">GÜÇ</span><p className="mt-2 font-display text-xl">{activeModel.power}</p></div>
-                <div><span className="eyebrow !text-[.55rem]">0–100 KM/SA</span><p className="mt-2 font-display text-xl">{activeModel.acceleration}</p></div>
-                <div><span className="eyebrow !text-[.55rem]">{activeModel.rangeLabel.toUpperCase()}</span><p className="mt-2 font-display text-xl">{activeModel.range}</p></div>
+            <div className="relative order-2 min-h-[310px] overflow-hidden md:order-1 md:col-span-7 md:min-h-[620px]">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div key={`${activeVehicle.id}-${galleryIndex}`} initial={reduceMotion ? false : { opacity: 0, scale: 1.025 }} animate={{ opacity: 1, scale: 1 }} exit={reduceMotion ? undefined : { opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.45 }} className="absolute inset-0">
+                  <VehicleImage src={activeGalleryImage} alt={`${activeVehicle.name}, konsept araç görseli ${galleryIndex + 1}`} loading="lazy" decoding="async" className="h-full w-full object-cover" data-testid="img-active-model" />
+                </motion.div>
+              </AnimatePresence>
+              <div className="absolute bottom-16 left-5 z-10 flex gap-2 md:bottom-20 md:left-6" role="group" aria-label={`${activeVehicle.name} görsel galerisi`}>
+                {activeVehicle.gallery.map((image, index) => (
+                  <button key={image} type="button" onClick={() => setGalleryIndex(index)} aria-label={`Görsel ${index + 1} / ${activeVehicle.gallery.length}`} aria-pressed={galleryIndex === index} className={`h-14 w-20 overflow-hidden border transition-colors md:h-16 md:w-24 ${galleryIndex === index ? 'border-[#1684fa]' : 'border-white/35 hover:border-white'}`} data-testid={`button-gallery-${activeVehicle.id}-${index}`}>
+                    <VehicleImage src={image} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover" />
+                  </button>
+                ))}
               </div>
-              <a href="#test-surusu" onClick={() => updateField('model', activeModel.name)} className="mt-9 inline-flex w-fit items-center gap-4 border-b border-[#1684fa] pb-3 text-xs font-bold tracking-[.12em] hover:text-[#74b7ff]" data-testid="link-detail-test-drive">BU MODELİ DENEYİMLE <ArrowRight size={16} /></a>
-              <p className="mt-5 text-[.64rem] leading-5 text-white/35">Gösterilen değerler temsili demo verileridir; doğrulanmış teknik özellik değildir.</p>
+              <span className="absolute bottom-6 right-5 z-10 font-display text-[.62rem] tracking-[.18em] text-white/70 md:right-6">{galleryIndex + 1} / {activeVehicle.gallery.length} · VELTOR CONCEPT SERIES</span>
+            </div>
+            <div className="order-1 flex flex-col justify-center py-12 md:order-2 md:col-span-5 md:pl-12 md:py-20">
+              <div className="section-kicker eyebrow mb-6">MODELİ İNCELE</div>
+              <h2 id="detail-title" className="font-display text-4xl font-semibold tracking-[-.06em] md:text-[4.25rem]" data-testid="text-active-model-name">{activeVehicle.name}</h2>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-[.15em] text-[#72b2ff]">{activeVehicle.bodyType}{activeVehicle.isElectric ? ' · ELEKTRİKLİ' : ''}</p>
+              <p className="mt-5 max-w-[400px] text-sm leading-7 text-white/60" data-testid="text-active-model-description">{activeVehicle.description} Her detayı, sürüşle kurduğunuz bağı güçlendirmek için tasarlandı.</p>
+              <div className="mt-6 border-l border-[#1684fa] pl-4">
+                <span className="eyebrow !text-[.55rem]">DEMO BAŞLANGIÇ FİYATI</span>
+                <p className="mt-1 font-display text-2xl" data-testid="text-active-model-price">{formatDemoPrice(activeVehicle.price)}</p>
+              </div>
+              <div className="my-7 blue-rule" />
+              <div className="grid grid-cols-2 gap-x-4 gap-y-6">
+                <div><span className="eyebrow !text-[.55rem]">GÜÇ</span><p className="mt-2 font-display text-xl">{activeVehicle.power}</p></div>
+                <div><span className="eyebrow !text-[.55rem]">0–100 KM/SA</span><p className="mt-2 font-display text-xl">{activeVehicle.acceleration}</p></div>
+                <div><span className="eyebrow !text-[.55rem]">{activeVehicle.rangeLabel.toUpperCase()}</span><p className="mt-2 font-display text-xl">{activeVehicle.rangeOrSpeed}</p></div>
+                <div><span className="eyebrow !text-[.55rem]">GÜÇ AKTARIMI</span><p className="mt-2 text-sm leading-5">{activeVehicle.powertrain}</p></div>
+              </div>
+              <div className="mt-7">
+                <h3 className="eyebrow !text-[.58rem]">ÖNE ÇIKAN DONANIMLAR</h3>
+                <ul className="mt-3 grid gap-2 text-xs text-white/65 sm:grid-cols-2">
+                  {activeVehicle.features.map((feature) => <li key={feature} className="flex items-start gap-2"><span className="mt-[.35rem] h-1 w-1 shrink-0 bg-[#1684fa]" />{feature}</li>)}
+                </ul>
+              </div>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a href="#test-surusu" onClick={() => updateField('model', activeVehicle.id)} className="inline-flex min-h-11 items-center gap-3 border-b border-[#1684fa] pb-2 text-xs font-bold tracking-[.1em] hover:text-[#74b7ff]" data-testid="link-detail-test-drive">TEST SÜRÜŞÜ TALEP ET <ArrowRight size={16} aria-hidden="true" /></a>
+                <a href="#modeller" className="inline-flex min-h-11 items-center gap-2 text-xs text-white/55 hover:text-white" data-testid="link-back-to-catalog"><ArrowLeft size={14} aria-hidden="true" /> KATALOĞA DÖN</a>
+              </div>
+              <p className="mt-4 text-[.64rem] leading-5 text-white/35">Gösterilen fiyatlar ve teknik değerler temsili demo verileridir; doğrulanmış özellik veya piyasa teklifi değildir.</p>
             </div>
           </div>
         </section>
 
         <section id="kesfet" ref={storyRef} className="relative scroll-mt-20 overflow-hidden" aria-labelledby="experience-title">
           <motion.div className="absolute inset-0" style={!reduceMotion && !isMobile ? { scale: storyScale, y: storyY } : undefined}>
-            <img src="/images/story-cinematic.jpg" alt="VELTOR konsept spor otomobili, karanlık modernist mimari içinde ön üç çeyrek açıdan" loading="lazy" className="h-full w-full object-cover object-[58%_center]" data-testid="img-character-story" />
+            <VehicleImage src="/images/story-cinematic.jpg" alt="VELTOR konsept spor otomobili, karanlık modernist mimari içinde ön üç çeyrek açıdan" loading="lazy" decoding="async" className="h-full w-full object-cover object-[58%_center]" data-testid="img-character-story" />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-r from-[#101214]/90 via-[#101214]/55 to-[#101214]/10" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#101214]/65 via-transparent to-[#101214]/15" />
@@ -309,6 +354,7 @@ function App() {
                 <span className="grid h-12 w-12 place-items-center border border-[#1684fa] text-[#1684fa]"><Check size={22} /></span>
                 <h3 className="mt-7 font-display text-2xl font-medium">Talebiniz hazır.</h3>
                 <p className="mt-3 max-w-md text-sm leading-6 text-white/65">Demo formu başarıyla tamamlandı. Bu bir demodur; hiçbir bilgi gerçekten gönderilmedi veya saklanmadı.</p>
+                <p className="mt-4 text-xs leading-6 text-white/45">{vehicles.find((vehicle) => vehicle.id === form.model)?.name} · {form.date} · {form.time}</p>
                 <button type="button" onClick={() => { setSubmitted(false); setForm(initialForm); }} className="mt-8 w-fit border-b border-white/35 pb-2 text-xs font-semibold tracking-[.12em] hover:border-[#1684fa]" data-testid="button-new-test-drive">YENİ BİR TALEP OLUŞTUR</button>
               </div> : <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2" data-testid="form-test-drive">
                 <Field label="Ad Soyad" id="name" error={errors.name}>
@@ -323,16 +369,21 @@ function App() {
                 <Field label="İlgilendiğiniz model" id="model" error={errors.model}>
                   <div className="relative">
                     <select id="model" name="model" value={form.model} onChange={(e) => updateField('model', e.target.value)} aria-invalid={Boolean(errors.model)} aria-describedby={errors.model ? 'error-model' : undefined} className="form-input appearance-none pr-10" data-testid="select-model">
-                      <option value="">Model seçin</option>{models.map((model) => <option key={model.id} value={model.name}>{model.name}</option>)}
+                      <option value="">Model seçin</option>{vehicles.map((vehicle) => <option key={vehicle.id} value={vehicle.id}>{vehicle.name}</option>)}
                     </select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-white/40" size={16} />
                   </div>
                 </Field>
                 <Field label="Tercih ettiğiniz tarih" id="date" error={errors.date}>
-                  <input id="date" name="date" type="date" min={new Date().toISOString().slice(0, 10)} value={form.date} onChange={(e) => updateField('date', e.target.value)} aria-invalid={Boolean(errors.date)} aria-describedby={errors.date ? 'error-date' : undefined} className="form-input date-input" data-testid="input-preferred-date" />
+                  <input id="date" name="date" type="date" min={today} value={form.date} onChange={(e) => updateField('date', e.target.value)} aria-invalid={Boolean(errors.date)} aria-describedby={errors.date ? 'error-date' : undefined} className="form-input date-input" data-testid="input-preferred-date" />
                 </Field>
-                <Field label="Mesajınız (isteğe bağlı)" id="message">
-                  <input id="message" name="message" value={form.message} onChange={(e) => updateField('message', e.target.value)} placeholder="Eklemek istedikleriniz" className="form-input" data-testid="input-message" />
+                <Field label="Tercih ettiğiniz saat" id="time" error={errors.time}>
+                  <input id="time" name="time" type="time" step={900} value={form.time} onChange={(e) => updateField('time', e.target.value)} aria-invalid={Boolean(errors.time)} aria-describedby={errors.time ? 'error-time' : undefined} className="form-input date-input" data-testid="input-preferred-time" />
                 </Field>
+                <div className="sm:col-span-2">
+                  <Field label="Mesajınız (isteğe bağlı)" id="message">
+                    <textarea id="message" name="message" rows={3} value={form.message} onChange={(e) => updateField('message', e.target.value)} placeholder="Eklemek istedikleriniz" className="form-input min-h-24 resize-y" data-testid="input-message" />
+                  </Field>
+                </div>
                 <div className="sm:col-span-2">
                   <button type="submit" className="group flex min-h-[54px] w-full items-center justify-between bg-[#1684fa] px-6 text-xs font-bold tracking-[.12em] text-white transition-colors hover:bg-[#3695ff] sm:w-auto sm:min-w-[250px]" data-testid="button-submit-test-drive">
                     DENEYİM TALEBİ OLUŞTUR <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
