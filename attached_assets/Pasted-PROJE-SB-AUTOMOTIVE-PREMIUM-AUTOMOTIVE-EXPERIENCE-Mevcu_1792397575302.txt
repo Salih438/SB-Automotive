@@ -1,0 +1,404 @@
+PROJE: SB AUTOMOTIVE — PREMIUM AUTOMOTIVE EXPERIENCE
+
+Mevcut otomobil web sitemi profesyonel, gerçekçi, modern ve
+işlevsel bir otomotiv platformuna dönüştürmeni istiyorum.
+
+Mevcut tasarım beklentimi karşılamıyor. Site çok koyu, yorucu,
+yapay ve gerçek bir otomobil markasının internet sitesinden uzak
+görünüyor. Görsel tasarımı, kullanıcı deneyimini ve işlevleri
+ciddi şekilde iyileştirmeni istiyorum.
+
+ÇOK ÖNEMLİ:
+- Yeni bir proje oluşturma.
+- Mevcut projeyi silme veya gereksiz yere baştan yazma.
+- Önce mevcut dosyaları, kullanılan teknolojileri, sayfaları,
+  bileşenleri ve çalışan fonksiyonları incele.
+- Çalışan özellikleri koru ve bozuk özellikleri düzelt.
+- Sadece tasarım önerisi sunma; değişiklikleri kodda uygula.
+- Büyük değişikliklerden önce mevcut durumu koruyacak bir checkpoint
+  oluştur veya mevcut geri alma mekanizmasını kullan.
+- Projeyi mobil kullanım önceliğiyle geliştir.
+- Her aşamadan sonra test yap ve sonuçları bildir.
+
+==================================================
+1. MARKA KİMLİĞİ
+==================================================
+
+Mevcut VELTOR marka adını SB AUTOMOTIVE olarak değiştir.
+
+Marka:
+SB AUTOMOTIVE
+
+Slogan:
+"Discover Your Next Drive."
+
+Türkçe alternatif:
+"Yeni Sürüş Deneyiminizi Keşfedin."
+
+Premium, modern, güvenilir ve otomobil odaklı bir marka kimliği
+oluştur.
+
+BMW, Mercedes-Benz, Porsche ve Audi gibi otomobil markalarının
+tasarım kalitesinden ilham al. Ancak bu markaların sitelerini
+birebir kopyalama. Özgün bir tasarım sistemi oluştur.
+
+Sitenin bir bağımsız otomobil keşif ve tanıtım platformu olduğunu
+açıkça göster. SB Automotive'i gerçek bir otomobil üreticisi veya
+yetkili bayi gibi yanlış tanıtma.
+
+==================================================
+2. TASARIMI BAŞTAN ELE AL
+==================================================
+
+En önemli değişiklik görsel tasarım olacak.
+
+Mevcut yoğun koyu temayı kaldır.
+
+Yeni renk paleti:
+- Ana arka plan: beyaz ve kırık beyaz.
+- İkincil arka plan: açık gri.
+- Ana metin: koyu antrasit.
+- İkincil metin: dengeli gri.
+- Vurgu rengi: ölçülü metalik mavi veya koyu lacivert.
+- Koyu alanlar yalnızca gerekli bölümlerde kullanılmalı.
+
+Sayfanın büyük bölümü açık ve ferah görünmeli.
+
+Tasarım özellikleri:
+- Gerçekçi otomobil fotoğrafları.
+- Güçlü ve profesyonel tipografi.
+- Geniş görsel alanları.
+- Dengeli boşluklar.
+- Temiz navigasyon.
+- İnce ayraçlar.
+- Zarif butonlar.
+- Tutarlı tasarım sistemi.
+- Gereksiz kart ve kutu kullanımından kaçınma.
+- Aşırı yuvarlatılmış köşelerden kaçınma.
+- Her bölümü farklı bir renkle doldurma.
+- Gereksiz gradient ve neon efektlerini kaldırma.
+
+Site ilk bakışta bir yapay zekâ şablonu gibi görünmemeli.
+Gerçek bir tasarımcı tarafından hazırlanmış premium otomotiv
+platformu izlenimi vermeli.
+
+==================================================
+3. ANA SAYFA VE HERO ALANI
+==================================================
+
+Ana sayfanın ilk ekranını tamamen iyileştir.
+
+Üst navigasyon:
+- Sol tarafta SB AUTOMOTIVE logosu.
+- Modeller.
+- Markalar.
+- Araç Karşılaştırma.
+- Keşfet.
+- Sağ tarafta arama ve favoriler.
+- Mobilde düzgün çalışan hamburger menüsü.
+
+Navigasyon açık arka plan üzerinde okunaklı olmalı.
+Scroll sırasında hafif gölgeli, beyaz ve yarı saydam bir
+arka plana dönüşebilir.
+
+Hero alanında büyük, gerçekçi bir otomobil fotoğrafı kullan.
+
+Başlık:
+"Find the Car That Moves You."
+
+Alt metin:
+"Discover premium vehicles, explore their features and compare
+the details that matter to you."
+
+Türkçe dil seçeneği de destekleniyorsa:
+"Tarzınıza ve ihtiyaçlarınıza uygun otomobili keşfedin."
+
+Butonlar:
+- Araçları Keşfet
+- Araçları Karşılaştır
+
+Hero alanında:
+- Gerçekçi araç fotoğrafı.
+- Doğru görsel oranları.
+- Güçlü tipografi.
+- Dengeli metin yerleşimi.
+- Gerektiğinde hafif ve zarif animasyonlar.
+
+Büyük bir başlığı, birkaç butonu ve yapay gradientleri
+üst üste koyarak tasarımı tamamlanmış kabul etme.
+
+Otomobil görseli tasarımın ana unsuru olmalı.
+
+==================================================
+4. GERÇEKÇİ ARAÇ GÖRSELLERİ
+==================================================
+
+Siteyi sahte gösteren görselleri tespit et.
+
+Araç fotoğrafları:
+- Gerçekçi olmalı.
+- Yüksek çözünürlüklü olmalı.
+- Otomobilin gövdesi ve oranları doğal görünmeli.
+- Her modelin görseli araçla uyumlu olmalı.
+- Aynı otomobil görselini her kartta tekrar kullanma.
+- Kırık görsel bağlantıları bırakma.
+- Mobil cihazlarda doğru boyutlandırma uygula.
+
+Gerçek marka modelleri gösterilecekse yalnızca doğru
+modelle eşleşen görseller kullan.
+
+Görsel URL'lerini ve kaynaklarını kontrol et.
+Lisansı belirsiz görselleri ticari kullanım için uygun
+oldukları varsayımıyla değerlendirme.
+
+İlk ekran görselinin yüklenmesini geciktirme.
+Diğer görsellerde lazy loading kullan.
+
+==================================================
+5. OTOMOBİL KATALOĞU
+==================================================
+
+Araç katalog bölümünü gerçek bir otomobil keşif deneyimine dönüştür.
+
+BMW, Mercedes-Benz, Porsche, Audi, Volvo, Volkswagen ve
+Toyota gibi gerçek otomobil markalarına ait örnek modeller ekle.
+
+Model isimlerini ve teknik bilgileri doğru modelle eşleştir.
+Bilmediğin teknik özellikleri uydurma.
+
+İnternet erişimi ve doğrulanabilir veri kaynağı yoksa
+örnek verileri demo olarak işaretle.
+
+Katalog özellikleri:
+- Marka filtresi.
+- Model filtresi.
+- Araç sınıfı filtresi.
+- Yakıt türü filtresi.
+- Fiyat aralığı filtresi.
+- Model adına göre arama.
+- Fiyata göre sıralama.
+- Yeni eklenenlere göre sıralama.
+- Filtreleri temizleme.
+- Sonuç sayısını gösterme.
+
+Araç sınıfları:
+- Sedan.
+- SUV.
+- Coupe.
+- Hatchback.
+- Elektrikli.
+- Sportif modeller.
+
+Filtreler birlikte çalışmalı.
+
+Sonuç bulunamadığında düzgün bir boş durum göster.
+Filtreler yalnızca görünüş amaçlı butonlar olarak kalmamalı.
+
+==================================================
+6. ARAÇ DETAY SAYFALARI
+==================================================
+
+Her araç için ayrı ve anlamlı bir detay ekranı oluştur.
+
+İçerik:
+- Marka ve model adı.
+- Büyük ana fotoğraf.
+- Ek fotoğraflar.
+- Araç açıklaması.
+- Teknik özellikler.
+- Motor veya güç bilgisi.
+- Yakıt türü.
+- Vites tipi.
+- Araç sınıfı.
+- Doğrulanabiliyorsa 0–100 km/s hızlanma.
+- Doğrulanabiliyorsa maksimum hız veya elektrikli araçlarda
+  menzil.
+- Fiyat bilgisi yalnızca güvenilir ve uygun veri varsa gösterilsin.
+- Favorilere ekle.
+- Karşılaştırmaya ekle.
+- Benzer araçları keşfet.
+
+Katalog kartından bir modele tıklanınca doğru detay ekranı açılsın.
+
+Her model için ayrı ayrı sabit içerik kopyalamak yerine
+merkezi ve tutarlı bir araç veri modeli kullan.
+
+==================================================
+7. ARAÇ KARŞILAŞTIRMA
+==================================================
+
+Kullanıcıların iki veya üç otomobili karşılaştırabilmesini sağla.
+
+Karşılaştırma özellikleri:
+- Araç ekleme ve kaldırma.
+- Marka ve model adları.
+- Araç fotoğrafları.
+- Araç sınıfı.
+- Motor veya güç aktarma sistemi.
+- Güç.
+- Hızlanma.
+- Menzil veya uygun performans verileri.
+- Fiyat: yalnızca güvenilir veri mevcutsa.
+
+Karşılaştırma tablosu:
+- Masaüstünde düzenli bir tablo.
+- Mobilde yatay kaydırılabilir bir alan.
+- Eksik teknik bilgiler için açıkça "Belirtilmemiş" gösterimi.
+
+Aynı aracın birden fazla kez eklenmesini engelle.
+
+==================================================
+8. FAVORİLER VE ARAMA
+==================================================
+
+Favori sistemi gerçekten çalışmalı.
+
+- Araç kartında favori butonu.
+- Favoriye ekleme ve kaldırma.
+- Favoriler sayfası veya paneli.
+- Sayfa yenilendiğinde seçimlerin korunması.
+- localStorage ile kalıcı saklama.
+- Favori sayısının navigasyonda gösterilmesi.
+
+Arama:
+- Marka ve model adına göre arama.
+- Yazarken sonuçların güncellenmesi.
+- Sonuç yoksa bilgilendirme.
+- Arama temizleme butonu.
+
+Gerçek kullanıcı hesabı mevcut değilse hesap sistemi
+varmış gibi gösterme.
+
+==================================================
+9. GELİŞMİŞ ANİMASYONLAR
+==================================================
+
+Animasyonlar zarif, doğal ve profesyonel olmalı.
+
+İstenen efektler:
+- Sayfa açılışında hafif fade-in.
+- Başlık ve metinlerde kontrollü görünme animasyonları.
+- Scroll ile bölümlerin görünmesi.
+- Araç kartlarında hafif hover hareketleri.
+- Görsellerde ölçülü zoom.
+- Menü açılışında yumuşak geçiş.
+- Detay sayfalarında doğal içerik geçişleri.
+- Butonlarda küçük mikro etkileşimler.
+
+Ancak:
+- Her öğeyi sürekli hareket ettirme.
+- Gereksiz parallax kullanma.
+- Mobilde performansı düşüren animasyonlardan kaçın.
+- Scroll hareketini ağırlaştırma.
+- Animasyonları içerik okunabilirliğinin önüne geçirme.
+
+Animasyon kütüphanesi eklemeden önce mevcut bağımlılıkları incele.
+
+==================================================
+10. MOBİL TASARIM
+==================================================
+
+Site özellikle iPhone ekranlarında profesyonel görünmeli.
+
+- 320 px genişlikte yatay taşma olmasın.
+- Mobil navigasyon sorunsuz çalışsın.
+- Metinler ekran dışına taşmasın.
+- Araç kartları uygun genişlikte olsun.
+- Görseller kırpılmadan veya bozulmadan gösterilsin.
+- Filtre paneli mobil kullanım için düzenlensin.
+- Karşılaştırma alanı mobilde kullanılabilir olsun.
+- Form alanları rahatça seçilebilsin.
+- Dokunmatik hedefler yeterli büyüklükte olsun.
+- Animasyonlar düşük performanslı cihazlarda sadeleşsin.
+
+Sadece masaüstü tasarımını küçültme; mobil için uygun
+bir yerleşim tasarla.
+
+==================================================
+11. DİĞER İŞLEVLER
+==================================================
+
+Uygun sayfalara şu özellikleri ekle:
+
+- En çok incelenen modeller bölümü.
+- Benzer araç önerileri.
+- Yeni eklenen modeller.
+- Araç özelliklerini hızlı görüntüleme.
+- Paylaşılabilir araç detay bağlantıları.
+- Geri dönme navigasyonu.
+- Yükleniyor göstergeleri.
+- Hata ve boş durum ekranları.
+- Anlaşılır başarı bildirimleri.
+
+Her özellik gerçek bir işlev sağlamalı.
+
+İşlevi olmayan butonlar bırakma.
+Gerçek veri bulunmuyorsa sahte istatistik üretme.
+Backend gerektiren işlemleri gerçekten tamamlanmış gibi
+gösterme.
+
+==================================================
+12. TEKNİK KALİTE
+==================================================
+
+Önce mevcut teknoloji yığınını incele.
+
+Mevcut framework'ü ve çalışan bağımlılıkları koru.
+Gereksiz yere framework değiştirme.
+
+- Bileşen tabanlı mimari.
+- Yeniden kullanılabilir UI bileşenleri.
+- Merkezi araç veri modeli.
+- Tutarlı TypeScript tipleri.
+- Semantik HTML.
+- Erişilebilir navigasyon.
+- SEO başlıkları ve açıklamaları.
+- Optimize edilmiş görseller.
+- Gereksiz yeniden render işlemlerinin azaltılması.
+- Anlaşılır hata yönetimi.
+
+Projede mevcut test altyapısı varsa kullan.
+Gerekli kontrolleri gerçekleştir.
+
+==================================================
+13. UYGULAMA PLANI
+==================================================
+
+İşleri şu sırayla yap:
+
+FAZ 1:
+Mevcut projeyi incele. Dosyaları, sayfaları, fonksiyonları,
+tasarım sorunlarını ve teknik riskleri belirle.
+
+FAZ 2:
+Marka adını SB AUTOMOTIVE olarak güncelle.
+Açık temalı tasarım sistemini ve ana sayfayı uygula.
+
+FAZ 3:
+Araç kataloğunu, aramayı, filtreleri ve sıralamayı geliştir.
+
+FAZ 4:
+Araç detaylarını, karşılaştırmayı ve favorileri uygula.
+
+FAZ 5:
+Animasyonları, mobil düzeni ve performansı iyileştir.
+
+FAZ 6:
+Testleri çalıştır. Kırık bağlantıları, görsel sorunlarını,
+işlevsiz butonları ve derleme hatalarını gider.
+
+Öncelik sırası:
+1. Gerçekçi ve profesyonel tasarım.
+2. Açık, ferah ve göz yormayan görünüm.
+3. Gerçek otomobil görselleri.
+4. İşlevsel katalog ve araç detayları.
+5. Karşılaştırma, favoriler ve arama.
+6. Akıcı animasyonlar.
+7. Mobil performans ve kod kalitesi.
+
+Önce mevcut projeyi incele ve kısa bir uygulama planı oluştur.
+Ardından değişiklikleri mevcut projeye uygula.
+
+Sadece plan veya kod örneği verme.
+Dosyaları gerçekten düzenle ve uygulamayı çalışır durumda tut.
+Tamamlanmayan özellikleri tamamlanmış gibi bildirme.
